@@ -50,7 +50,7 @@
     "test": "jest --detectOpenHandles --verbose",
     "quality": "yarn typecheck && yarn lint && yarn test",
     "build-src": "rollup -c",
-    "build-types": "tsc -p tsconfig.types.json --emitDeclarationOnly",
+    "build-types": "tsc -p tsconfig.types.json --emitDeclarationOnly && node scripts/fix-declaration-imports.mjs",
     "build": "yarn build-types && yarn build-src",
     "release": "yarn clean && yarn quality && yarn build",
     "dist-verify": "yarn dist-verify-cjs && yarn dist-verify-es",
